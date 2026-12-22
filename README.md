@@ -184,7 +184,7 @@ Data, AI, cloud and software are connected disciplines. Each area below has the 
 </details>
 </td></tr></table>
 
-<p><sub>New public repositories are discovered by the hourly refresh. Topics choose the area; unrecognized topics go to Other Projects. <a href="docs/automation.md#classify-a-project">How classification works</a>. Forks, archived repositories and this profile are excluded. Technologies shown in project metadata come from their primary language and recognized topics.</sub></p>
+<p><sub>New public repositories are discovered when the profile is refreshed on demand. Topics choose the area; unrecognized topics go to Other Projects. <a href="docs/automation.md#classify-a-project">How classification works</a>. Forks, archived repositories and this profile are excluded. Technologies shown in project metadata come from their primary language and recognized topics.</sub></p>
 
 <!-- PROJECTS:END -->
 

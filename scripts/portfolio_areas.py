@@ -71,5 +71,5 @@ def render_areas(groups, config, render_project):
         bits.append(f'<table width="100%"><tr><td valign="top">\n{area_card(category,groups[category["id"]],config,render_project)}\n</td></tr></table>')
     if not any(groups.values()):
         bits.append('<p>No eligible public repositories are currently available.</p>')
-    bits.append('<p><sub>New public repositories are discovered by the hourly refresh. Topics choose the area; unrecognized topics go to Other Projects. <a href="docs/automation.md#classify-a-project">How classification works</a>. Forks, archived repositories and this profile are excluded. Technologies shown in project metadata come from their primary language and recognized topics.</sub></p>')
+    bits.append('<p><sub>New public repositories are discovered when the profile is refreshed on demand. Topics choose the area; unrecognized topics go to Other Projects. <a href="docs/automation.md#classify-a-project">How classification works</a>. Forks, archived repositories and this profile are excluded. Technologies shown in project metadata come from their primary language and recognized topics.</sub></p>')
     return '\n\n'.join(bits)

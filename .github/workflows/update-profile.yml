@@ -1,9 +1,7 @@
-name: Profile checks and hourly refresh
+name: Profile checks and manual refresh
 
 on:
-  schedule:
-    # Minute 17 of every hour, away from the top of the hour.
-    - cron: '17 * * * *'
+  # Refresh on demand; scheduled runs are disabled to stop recurring failure emails.
   workflow_dispatch:
   repository_dispatch:
     types: [profile-refresh]
@@ -46,7 +44,7 @@ jobs:
     needs: validate
     if: >-
       github.repository == 'willamhs/willamhs' &&
-      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch')
+      (github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:

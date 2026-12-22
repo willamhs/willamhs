@@ -2,22 +2,24 @@
 
 The area cards are native GitHub HTML: selectable titles, descriptions, counters and real project links. The black-to-blue headers and colored vendor logos are small local SVG assets. All eight core disciplines have equal visual treatment. Projects live directly inside their matching area.
 
-## Automatic discovery
+## On-demand discovery
 
-`.github/workflows/update-profile.yml` queries **all public repositories owned by willamhs every hour, at minute 17**. It follows every GitHub API pagination link, classifies repositories by topics, and regenerates the area cards and statistics from one snapshot. A newly published repository appears in the next successful refresh. Editing topics moves it to the matching area; deleting, archiving or making it private removes it on the next refresh.
+`.github/workflows/update-profile.yml` queries **all public repositories owned by willamhs when a refresh is requested**. It follows every GitHub API pagination link, classifies repositories by topics, and regenerates the area cards and statistics from one snapshot. A newly published repository appears in the next successful refresh. Editing topics moves it to the matching area; deleting, archiving or making it private removes it on the next refresh.
 
-This is periodic discovery, not a real-time listener on every repository. No workflow needs to be installed in future project repositories. The profile repository cannot receive another repository's `push` event directly. GitHub can delay scheduled runs; minute 17 avoids the busiest top-of-hour queue. Manual execution is available under **Actions → Profile checks and hourly refresh → Run workflow**.
+The hourly schedule is disabled to stop recurring failed-run emails. Request a refresh under **Actions → Profile checks and manual refresh → Run workflow**. No workflow needs to be installed in future project repositories. The profile repository cannot receive another repository's `push` event directly.
 
-The built-in `GITHUB_TOKEN` is enough. Only the refresh job receives `contents: write`; validation has read-only access. No new persistent credentials, personal access token or external service is required for scheduled discovery. The workflow also supports `repository_dispatch` with type `profile-refresh` for an existing authorized integration. That optional caller must already have permission to dispatch events to this profile repository; a different repository's default `GITHUB_TOKEN` does not grant access here.
+The built-in `GITHUB_TOKEN` is enough. Only the refresh job receives `contents: write`; validation has read-only access. No new persistent credentials, personal access token or external service is required for discovery. The workflow also supports `repository_dispatch` with type `profile-refresh` for an existing authorized integration. That optional caller must already have permission to dispatch events to this profile repository; a different repository's default `GITHUB_TOKEN` does not grant access here.
 
-The schedule requires GitHub Actions to be available for the account and repository. If a job never starts, inspect its annotation for an account restriction, disabled workflow, runner availability or billing issue. Code cannot clear an account restriction. Public scheduled workflows can be disabled after 60 days without repository activity. Branch protection can reject a direct bot push; this implementation does not bypass protection or force-push.
+Validation still runs on pull requests and relevant pushes to `main`. Those runs, manually requested refreshes and integration-triggered refreshes can still generate notifications according to the account's GitHub settings; workflow code does not control email delivery preferences.
+
+GitHub Actions must be available for the account and repository. If a job never starts, inspect its annotation for an account restriction, disabled workflow, runner availability or billing issue. Code cannot clear an account restriction. Branch protection can reject a direct bot push; this implementation does not bypass protection or force-push.
 
 ## Classify a project
 
 1. Publish an original public repository under your account.
 2. Open its **About** settings and add truthful **Topics** from the table below.
 3. Add a factual description and, when available, a real demo URL under **Website**.
-4. Wait for the next successful hourly refresh or run the workflow manually.
+4. Run **Profile checks and manual refresh** to update the profile.
 
 | Area | Recognized topic examples | Explicit primary topic |
 | :--- | :--- | :--- |
@@ -97,7 +99,7 @@ python scripts/validate_profile.py --check-links
 python scripts/generate_ascii.py /path/to/original/perfil.jpg --columns 160 --ink silver
 ```
 
-`build_assets.py` verifies and vendors upstream icons, generates the per-area gradient headers and rebuilds the technology roadmap. It requires network access; the hourly refresh does not depend on icon or badge services. When adding a new configured area, rebuild its header before publishing. The original photograph stays outside the repository and is not needed by Actions.
+`build_assets.py` verifies and vendors upstream icons, generates the per-area gradient headers and rebuilds the technology roadmap. It requires network access; the profile refresh does not depend on icon or badge services. When adding a new configured area, rebuild its header before publishing. The original photograph stays outside the repository and is not needed by Actions.
 
 HTML tables use GitHub's own styling. Custom CSS and scripts are not supported in a profile README, so gradients live in SVG headers. Normal text wraps in each cell; unusually long unbroken names or topics may require GitHub's native horizontal table scrolling on narrow screens. The two-column table does not become a single-column CSS grid on phones. The local preview uses GitHub's published Markdown stylesheet; GitHub's rendered README is authoritative.
 
@@ -108,4 +110,4 @@ HTML tables use GitHub's own styling. Custom CSS and scripts are not supported i
 - [REST pagination](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api)
 - [API rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
 - [Workflow permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
-- [Scheduled workflow behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+- [Manually running a workflow](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
